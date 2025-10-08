@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order History - Departmental Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for a consistent theme */
+        :root {
+            --bg-dark: #1f2029;
+            --surface-color: #2a2b38;
+            --accent-color: #6a5acd; /* SlateBlue */
+            --accent-hover: #5a4cad;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border-color: #444;
+            --border-radius-md: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition-speed: 0.3s;
+        }
+
+        /* Basic Reset and Body Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            padding: 2rem;
+        }
+
+        /* Main container for all content */
+        .container {
+            width: 100%;
+            max-width: 1400px; /* Wider for this data-heavy page */
+            margin: 0 auto;
+        }
+
+        /* Card component for sectioning content */
+        .card {
+            background-color: var(--surface-color);
+            padding: 2rem;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Typography */
+        h2 {
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Table Styling */
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .history-table th, .history-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            /* Key change for clean alignment */
+            vertical-align: top;
+        }
+
+        .history-table th {
+            background-color: rgba(0,0,0,0.2);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .history-table tbody tr {
+            transition: background-color var(--transition-speed) ease;
+        }
+
+        .history-table tbody tr:hover {
+            background-color: rgba(106, 90, 205, 0.1);
+        }
+
+        /* Styling for the nested item list */
+        .item-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .item-list li {
+            font-size: 0.9em;
+            padding: 0.25rem 0;
+            color: var(--text-secondary);
+            white-space: nowrap; /* Prevents long item names from wrapping badly */
+        }
+
+        .total-amount {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Back Link */
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .back-link:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>Order History</h2>
+        <table class="history-table">
+            <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Phone Number</th>
+                <th>Items</th>
+                <th>Total Amount</th>
+                <th>Order Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="order : ${orders}">
+                <td th:text="${order.id}"></td>
+                <td th:text="${order.customer_name}"></td>
+                <td th:text="${order.phone_number}"></td>
+                <td>
+                    <ul class="item-list">
+                        <li th:each="item : ${order.items}"
+                            th:text="${item.item.item_name} + ' x ' + ${item.quantity}"></li>
+                    </ul>
+                </td>
+                <td class="total-amount" th:text="'₹' + ${#numbers.formatDecimal(order.total_amount, 1, 2)}"></td>
+                <td th:text="${#temporals.format(order.order_date, 'dd-MMM-yyyy HH:mm')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <a th:href="@{/home}" class="back-link">← Back to Home</a>
+</div>
+
+</body>
+</html>

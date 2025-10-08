@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home - Departmental Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for a consistent theme */
+        :root {
+            --bg-dark: #1f2029;
+            --surface-color: #2a2b38;
+            --accent-color: #6a5acd; /* SlateBlue */
+            --accent-hover: #5a4cad;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border-color: #444;
+            --border-radius-md: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition-speed: 0.3s;
+        }
+
+        /* Basic Reset and Body Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            /* Center all content on the page */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        /* Main container for the home page content */
+        .home-container {
+            max-width: 900px;
+            padding: 2rem;
+        }
+
+        /* Main Welcome Header */
+        .welcome-header {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            /* A subtle gradient text effect */
+            background: linear-gradient(90deg, var(--text-primary), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-subheader {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        /* Container for the navigation cards */
+        .nav-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap; /* Allows cards to wrap on smaller screens */
+        }
+
+        /* Individual Navigation Card Styling */
+        .nav-card {
+            background-color: var(--surface-color);
+            padding: 2rem;
+            border-radius: var(--border-radius-md);
+            text-decoration: none;
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: var(--shadow);
+            transition: all var(--transition-speed) ease;
+            width: 250px;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-10px);
+            background-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(106, 90, 205, 0.3);
+        }
+
+        .nav-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block; /* Make the icon a block element */
+            transition: transform var(--transition-speed) ease;
+        }
+
+        .nav-card:hover .icon {
+            transform: scale(1.1);
+        }
+
+        .nav-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: color var(--transition-speed) ease;
+        }
+
+        .nav-card:hover h3,
+        .nav-card:hover p {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+<main class="home-container">
+    <h2 class="welcome-header">Store Management System</h2>
+    <p class="welcome-subheader">Select an option below to get started.</p>
+
+    <nav class="nav-cards">
+        <a th:href="@{/inventory}" class="nav-card">
+            <span class="icon">📦</span>
+            <h3>Inventory</h3>
+            <p>Add or update stock items.</p>
+        </a>
+
+        <a th:href="@{/billing}" class="nav-card">
+            <span class="icon">🧾</span>
+            <h3>Billing</h3>
+            <p>Create a new customer bill.</p>
+        </a>
+
+        <a th:href="@{/orders}" class="nav-card">
+            <span class="icon">📜</span>
+            <h3>Order History</h3>
+            <p>View past transactions.</p>
+        </a>
+    </nav>
+</main>
+
+</body>
+</html>
